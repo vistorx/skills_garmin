@@ -1,7 +1,7 @@
 ---
 name: medical-report
 description: Use when the athlete needs a kine/doctor report.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -133,6 +133,19 @@ Quand plusieurs RDV s'enchaînent, l'ordre compte :
 - **Un examen de mesure (isocinétique, bilan de force) passe AVANT toute manipulation** (ostéo, mobilisation) — une manipulation la veille fausse la mesure.
 - Identifier le **goulot d'étranglement** (l'examen qui débloque tous les autres) et le dire en une ligne : c'est la seule action urgente.
 - Transmettre à chaque praticien ce que le précédent a conclu, **avec son vocabulaire** (reprendre les termes exacts du courrier ou du compte-rendu) — c'est ce qui réoriente sa prise en charge.
+
+## Graphique charge / symptômes
+
+Quand l'athlète demande de croiser ses symptômes avec son activité : suivre
+`references/load-symptom-chart.md` et générer l'image avec
+`scripts/impact_symptom_chart.py`.
+
+- **Livrer sans poser de questions.** Les données manquantes se reconstruisent depuis le
+  journal `plans/`, le profil et `session_search` ; l'athlète attend le graphique, pas un
+  questionnaire. L'honnêteté passe par le marquage : point plein = chiffré par l'athlète,
+  point creux = reconstruit, et une ligne qui dit combien de points sont de chaque type.
+- Exprimer le volume en **impacts** (pas × facteur de charge), jamais en kilomètres seuls :
+  c'est l'unité qui permet de comparer la course, le basket et l'escalade.
 
 ## Variante médecin généraliste
 

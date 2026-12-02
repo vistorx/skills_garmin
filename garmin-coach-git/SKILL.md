@@ -1,7 +1,7 @@
 ---
 name: garmin-coach-git
 description: Maintainer-only. Publish and version this skills pack.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux]
@@ -73,18 +73,64 @@ Procédure de release :
 
    Comparer la sortie au schéma. C'est ce contrôle qui rattrape les renommages de champs
    oubliés dans les `references/`, là où personne ne relit.
-3. **Mettre à jour `CHANGELOG.md`** — voir la discipline de changelog ci-dessous. C'est
+3. **Gate de conformité des appels — appeler chaque outil cité, ne pas relire le texte.**
+   Un appel documenté peut être inexécutable sans que rien ne le signale : argument en
+   langage naturel là où l'API veut une date, outil qui ne porte pas la donnée qu'on lui
+   prête, champ de réponse qui n'existe pas. Relire la doc du skill ne révèle aucune de ces
+   trois fautes — seul l'appel réel les sort.
+
+   ```bash
+   grep -rhoE "\`(get|set|upload|schedule|unschedule|delete|create)_[a-z0-9_]+" --include="*.md" . | tr -d '`' | sort -u
+   ```
+
+   Pour chaque nom sorti : charger son schéma, puis l'appeler une fois sur des données
+   réelles. Contrôler trois choses, dans cet ordre :
+   - **la signature** — un outil de tendance exige des bornes `start_date` / `end_date`
+     explicites ; écrire « les 4 dernières semaines » comme argument ne part jamais en appel
+     valide. Les bornes se calculent toujours en code, jamais en prose ;
+   - **la sémantique** — un outil `*_summary` renvoie des *mesures* du jour, pas la
+     *configuration* dont elles dérivent. Confondre les deux produit des cibles fausses
+     sans lever d'erreur. Vérifier que l'outil porte réellement la donnée qu'on lui prête ;
+   - **les noms de champs de la réponse** — citer un champ dans un skill sans l'avoir vu
+     dans une réponse réelle revient à inventer un contrat que personne ne vérifie.
+
+   **Préférer les variantes légères** quand l'outil en propose : un `*_summary` pèse
+   quelques centaines d'octets là où la série temporelle brute en fait des dizaines de
+   kilo-octets. Un bilan quotidien n'a jamais besoin de la série ; la charger sature le
+   contexte sans rien ajouter à la décision.
+
+   **Ne pas inventer de seuils numériques.** Quand l'API renvoie déjà sa propre
+   classification d'un indicateur, la citer plutôt qu'un seuil maison : elle est calibrée
+   sur l'athlète. Et un seuil absolu posé sur une métrique dont l'échelle dépend du compte
+   ne produit que des fausses alertes — vérifier l'amplitude réelle sur plusieurs semaines
+   de données avant d'écrire une borne, ou exprimer la règle en position relative (bornes
+   « optimales » fournies par l'API, direction de la tendance) plutôt qu'en valeur.
+
+   Les labels d'énumération se lisent aussi dans les données : ils arrivent parfois suffixés
+   d'un code de message, et une table d'interprétation écrite de mémoire oublie des valeurs
+   que l'API renvoie pourtant.
+4. **Gate de cohérence interne.** Un skill qui annonce une fenêtre d'historique dans son
+   titre de section et en demande une autre dans l'appel juste en dessous se contredit sans
+   bruit. Vérifier aussi que les renvois inter-skills portent le préfixe du skill
+   propriétaire : `references/x.md` ne résout pas depuis un autre dossier de skill.
+
+   ```bash
+   grep -rhoE "\`[a-z0-9/_.-]+\.md\`" --include="*.md" . | tr -d '`' | sort -u
+   ```
+
+   Tester l'existence de chaque chemin depuis le dossier du skill qui le cite.
+5. **Mettre à jour `CHANGELOG.md`** — voir la discipline de changelog ci-dessous. C'est
    l'étape qui détermine aussi l'incrément de version.
-4. Aligner le champ `version:` du frontmatter des skills touchés — tous les skills du pack
+6. Aligner le champ `version:` du frontmatter des skills touchés — tous les skills du pack
    portent la même version, le pack se publie en bloc.
-5. Commit, puis tag annoté :
+7. Commit, puis tag annoté :
 
    ```bash
    git tag -a vX.Y.Z -m "Résumé de la version"
    git push origin main --tags
    ```
 
-6. Vérifier que le tag est arrivé : `git ls-remote --tags origin`.
+8. Vérifier que le tag est arrivé : `git ls-remote --tags origin`.
 
 Un commit sans tag est une itération de travail ; seul un tag constitue une version
 publiée. Un tag sans section de changelog correspondante est une erreur à corriger
@@ -180,6 +226,11 @@ survit que si chaque exécutant partage la même référence :
   vérifié son périmètre, pas le pack.
 
 ## Pitfalls
+
+- **Les quatre gates se scriptent en une passe.** Dépersonnalisation, contrat de profil,
+  conformité des appels et cohérence interne sont tous des contrôles mécaniques : les écrire
+  comme un seul script qui imprime « OK » ou la liste des anomalies évite la relecture à
+  l'œil, qui rate systématiquement les fuites diffuses et les renvois cassés.
 
 - **`chmod 600` sur la clé privée est obligatoire.** Sans ça SSH la refuse
   (`UNPROTECTED PRIVATE KEY FILE`) et le push échoue sur un trompeur

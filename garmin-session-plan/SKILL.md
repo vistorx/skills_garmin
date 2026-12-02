@@ -1,7 +1,7 @@
 ---
 name: garmin-session-plan
 description: Use when athlete wants one session now. No weekly plan.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]

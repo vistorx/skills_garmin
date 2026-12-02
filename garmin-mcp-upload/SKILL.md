@@ -1,7 +1,7 @@
 ---
 name: garmin-mcp-upload
 description: Upload Garmin workouts via MCP. Tool shape and batch recipe.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]

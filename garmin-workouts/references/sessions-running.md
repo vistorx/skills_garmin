@@ -126,6 +126,32 @@ Les allures sont indicatives — toujours les calibrer depuis `get_race_predicti
 
 ---
 
+### 7. Reprise après arrêt (blessure, plusieurs semaines sans courir)
+**Objectif** : réintroduire des impacts sans réveiller la zone blessée  
+**Format** : marche/course — N × (fraction courue **bornée en distance** + marche au temps),
+encadré de 5 min de marche. Point de départ type : 6 × 200 m / 1 min de marche.  
+**Terrain** : plat strict (la descente charge le genou en excentrique), boucle courte pour
+pouvoir couper.  
+**Description du workout** : seuil d'arrêt de `injuries[].pain_threshold`, et « verdict
+le lendemain matin ».
+
+- **Après plusieurs semaines d'arrêt, la zone 2 FC n'est pas tenable en footing** : le
+  cardio déconditionné monte en Z3–Z4 même très lentement, et la FC ne redescend pas
+  pendant les marches. Une cible FC Z2 sonne en continu et l'athlète l'ignore. Préférer un
+  **plafond d'allure** (cible `pace.zone` lente) et laisser la FC en information.
+- **Contrôler l'exécution réelle avec `get_activity_splits`** avant de progresser : les
+  tours portent `intensity_type` (ACTIVE / REST) et `avg_cadence`. Un tour REST à cadence
+  > ~160 et vitesse de footing est une récupération **courue** ; additionner ces mètres
+  au volume réellement encaissé. Une tolérance mesurée sur 1,8 km courus n'est pas une
+  tolérance sur 1,2 km.
+- **Progresser en impacts, un seul levier à la fois** (longueur des fractions OU nombre),
+  uniquement si les symptômes du lendemain matin sont stables.
+- Laisser ≥ 24 h entre la reprise et une séance de renfo quadriceps (et inversement) : un
+  quadriceps préfatigué dégrade le contrôle rotulien, et la séance de renfo fausse la
+  réponse du genou à la course.
+
+---
+
 ## Sélection du type de séance selon statut Garmin
 
 | Statut Garmin | Sessions running semaine | Types autorisés |

@@ -1,7 +1,7 @@
 ---
 name: garmin-onboarding
 description: Build the athlete profile from existing data, then ask gaps.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -67,8 +67,10 @@ perdre du temps.
 
 ### 2. Conversations passées
 
-- `chat_history_lookup` sur les thèmes du schéma : blessure, matériel, disponibilités,
-  objectif, sport, kiné, lieu d'entraînement.
+- `session_search(query=...)` sur les thèmes du schéma : blessure, matériel,
+  disponibilités, objectif, sport, kiné, lieu d'entraînement. Le premier résultat est
+  hydraté en entier ; pour lire autour d'un passage, repasser `session_id` +
+  `around_message_id`.
 - Une information dite une fois en conversation et jamais enregistrée est quand même une
   information : la récupérer, puis la faire confirmer avant de l'écrire en mémoire.
 

@@ -18,6 +18,30 @@ d'écriture, choix de l'incrément) est dans le skill `garmin-coach-git`.
 
 ---
 
+## [1.3.0] — 2026-12-02
+
+### Ajouté
+
+- **Skill `fit-duree-musculation`** : corrige la durée d'une activité de musculation dont la
+  montre a continué de tourner après la séance, en éditant le `.fit` d'origine pour qu'elle
+  s'affiche juste dans Garmin Connect et Strava. Séries, répétitions, poids et exercices sont
+  recopiés octet pour octet ; seuls la durée, les mesures postérieures à la nouvelle fin,
+  l'événement d'arrêt du chrono et les CRC changent. Script en bibliothèque standard.
+- Deux modes : réduire un repos (`--rest-seconds`) ou couper une série quelconque
+  (`--set-seconds`), ce dernier pour les séances non découpées en séries, fréquentes en
+  kiné, où il n'existe aucun repos à raccourcir.
+- Partage des rôles explicite : le MCP Garmin ne sait ni supprimer ni importer une activité,
+  et l'API Strava ne supprime plus depuis 2017. Ces étapes restent à l'athlète, dans un ordre
+  documenté (supprimer avant d'importer, sinon Strava refuse le doublon).
+
+### Corrigé
+
+- `download_activity_file` écrit sur la machine du serveur MCP, pas sur celle de l'agent :
+  le chemin renvoyé n'existe pas côté agent. Documenté, avec les deux façons d'obtenir le
+  fichier (export par l'athlète, ou dossier partagé entre les deux conteneurs).
+
+---
+
 ## [1.2.0] — 2026-11-01
 
 Audit de conformité : chaque outil cité dans le pack a été appelé pour vérifier sa

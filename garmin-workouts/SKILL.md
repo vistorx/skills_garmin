@@ -1,7 +1,7 @@
 ---
 name: garmin-workouts
 description: Create and schedule Garmin running/strength workouts via MCP.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]

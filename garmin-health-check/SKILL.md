@@ -1,7 +1,7 @@
 ---
 name: garmin-health-check
 description: Auto health and training status check before any planning.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -59,6 +59,10 @@ glissante sur 7 jours — c'est l'écart à cette base qui est exploitable.
 Socle disponible sur tout appareil enregistrant des activités : `get_activities_by_date`
 (volume, intensité, régularité, écarts de repos). Un bilan utile reste possible sans aucune
 métrique physiologique — plus prudent, mais valable.
+
+**Besoin de la FC seconde par seconde d'une activité** (activité oubliée en marche à
+couper, séance à découper en phases) : suivre `references/activity-streams.md` — flux
+`record` du FIT paginé par 1000, timestamps UTC, lecture du tracé pour trouver la vraie fin.
 
 ## Garmin Training Status — Interpretation
 

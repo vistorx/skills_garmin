@@ -1,7 +1,7 @@
 ---
 name: training-profile
 description: Read/maintain the athlete profile that feeds every skill.
-version: 1.2.0
+version: 1.3.0
 author: hermes-garmin-skills contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -76,6 +76,15 @@ le **état opérationnel** du profil, pas son histoire.
   va dans un document que `medical-report` relit. La mémoire ne garde que ce qui pilote une
   décision de séance — diagnostic, `restrictions`, `pain_threshold`, `volume_limiter`.
   Un bloc blessure qui mange un tiers du budget est le signe qu'il faut l'externaliser.
+
+  **Externaliser dans cet ordre, jamais autrement :** écrire le document complet d'abord,
+  vérifier qu'il contient tout (praticiens, dates, examens à programmer, matériel par
+  lieu), *puis* couper la mémoire. Une suppression d'entrée est irréversible, et condenser
+  « en même temps » qu'on écrit perd des détails cliniques qu'aucune source ne porte plus.
+  Laisser dans l'entrée raccourcie **le chemin du document** et la consigne de le relire
+  avant toute planification ou tout rapport : sans ce pointeur, l'information externalisée
+  devient invisible aux sessions suivantes, ce qui est pire que de l'avoir laissée en
+  mémoire.
 - **Quand la mémoire est pleine, libérer et ajouter dans le MÊME appel.** Le budget est
   vérifié sur le résultat final d'un batch, et le batch est tout-ou-rien : un ajout seul
   est refusé même si des suppressions sont évidentes. Calculer le delta annoncé par
