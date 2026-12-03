@@ -16,6 +16,12 @@ d'écriture, choix de l'incrément) est dans le skill `garmin-coach-git`.
 
 ## [Non publié]
 
+### Corrigé
+
+- `fit-duree-musculation` : dossier partagé — télécharger sans `output_dir` puis retrouver le
+  fichier via le point de montage côté agent ; piège des éditions Garmin Connect (noms
+  d'exercices, poids, répétitions) absentes du `.fit` d'origine et perdues au réimport.
+
 ---
 
 ## [1.3.0] — 2026-12-02

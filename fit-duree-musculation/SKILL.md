@@ -53,9 +53,11 @@ Vérifier avec `search_files` avant de s'y fier.
   Garmin Connect web → l'activité → roue dentée → *Exporter l'original* (un `.zip` contenant
   le `.fit`), puis l'envoyer dans la conversation. Décompresser avec Python (`zipfile`).
 - **Avec dossier partagé** : un volume monté à la fois dans le conteneur du serveur MCP
-  Garmin et dans celui de l'agent, déclaré comme dossier de téléchargement du serveur.
-  `download_activity_file(activity_id=ID, format="fit", output_dir=<chemin côté serveur>)`
-  rend alors le fichier lisible directement.
+  Garmin et dans celui de l'agent. Appeler `download_activity_file(activity_id=ID,
+  format="fit")` **sans** `output_dir` : le fichier part dans le dossier par défaut du
+  serveur (chemin côté serveur renvoyé dans `file_path`). Le retrouver côté agent via
+  `mount | grep -i garmin` (le point de montage diffère du chemin serveur). Un `output_dir`
+  pointant vers un chemin de l'agent écrit hors du partage : le fichier reste invisible.
 
 `get_activity_fit_messages` décode le même fichier mais ne rend pas les octets bruts : il
 sert à inspecter, pas à reconstruire un `.fit` à corriger.
@@ -127,6 +129,11 @@ messages `record` (une mesure par seconde) et de l'événement d'arrêt du chron
 
 - **Un fichier à une seule série** : `--rest-seconds` s'arrête sur « Série de repos
   introuvable ». C'est normal : utiliser `--set-seconds` (étape 5).
+- **Éditions Garmin Connect perdues au réimport** : noms d'exercices, poids, répétitions
+  corrigées, durées de repos et titre modifiés en ligne ne sont **pas** dans le `.fit`
+  d'origine (le fichier ne garde que les exercices auto-détectés, poids à 0). Comparer
+  `--inspect` à `get_activity_exercise_sets` ; si ça diffère, lister à l'athlète ce qui
+  sera perdu et obtenir son choix avant de livrer.
 - **Statistiques résumées non recalculées** : FC moyenne et max, calories, temps par zone et
   charge d'entraînement restent ceux du fichier d'origine. Strava les recalcule à partir des
   mesures restantes ; Garmin Connect peut ne pas le faire.
